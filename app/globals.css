@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+:root {
+  --bg-deep: #030712;
+  --bg-mid: #0c1222;
+  --cyan: #22d3ee;
+  --cyan-dim: rgba(34, 211, 238, 0.35);
+  --violet: #a855f7;
+  --violet-dim: rgba(168, 85, 247, 0.25);
+  --foreground: #e2e8f0;
+  --muted: #94a3b8;
+}
+
+@theme inline {
+  --font-sans: var(--font-exo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-orbitron), ui-sans-serif, system-ui, sans-serif;
+}
+
+@keyframes grid-drift {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(-48px, -48px);
+  }
+}
+
+@keyframes aurora-shift {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1) translate(0, 0);
+  }
+  33% {
+    opacity: 0.65;
+    transform: scale(1.08) translate(2%, -2%);
+  }
+  66% {
+    opacity: 0.5;
+    transform: scale(1.05) translate(-2%, 2%);
+  }
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    box-shadow:
+      0 0 20px var(--cyan-dim),
+      0 0 60px var(--violet-dim),
+      inset 0 0 30px rgba(34, 211, 238, 0.06);
+  }
+  50% {
+    box-shadow:
+      0 0 35px rgba(34, 211, 238, 0.45),
+      0 0 90px rgba(168, 85, 247, 0.2),
+      inset 0 0 40px rgba(34, 211, 238, 0.1);
+  }
+}
+
+@keyframes float-trike {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.5deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(0.5deg);
+  }
+}
+
+@keyframes shimmer-text {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.12;
+  }
+  92% {
+    opacity: 0.12;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+@keyframes blink-dots {
+  0%,
+  20% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.2;
+  }
+}
+
+body {
+  background: var(--bg-deep);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.animate-grid-drift {
+  animation: grid-drift 24s linear infinite;
+}
+
+.animate-aurora {
+  animation: aurora-shift 14s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 3.5s ease-in-out infinite;
+}
+
+.animate-float-trike {
+  animation: float-trike 5s ease-in-out infinite;
+}
+
+.animate-shimmer-text {
+  background: linear-gradient(
+    90deg,
+    var(--cyan) 0%,
+    #fff 25%,
+    var(--violet) 50%,
+    #fff 75%,
+    var(--cyan) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-text 5s linear infinite;
+}
+
+.animate-scan {
+  animation: scan 7s ease-in-out infinite;
+}
+
+.coming-dot:nth-child(1) {
+  animation: blink-dots 1.4s ease-in-out infinite;
+}
+.coming-dot:nth-child(2) {
+  animation: blink-dots 1.4s ease-in-out 0.2s infinite;
+}
+.coming-dot:nth-child(3) {
+  animation: blink-dots 1.4s ease-in-out 0.4s infinite;
+}
